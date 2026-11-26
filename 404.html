@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strona nie istnieje — Akademia Ruchu</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px; min-height: 100vh; display: grid; align-items: center; background: #111; color: #fff; font: 16px/1.5 system-ui, sans-serif; }
+    main { width: min(100%, 740px); margin: auto; }
+    p { color: #d1d1d1; }
+    h1 { margin: .25em 0; font: 700 clamp(2.8rem, 8vw, 6rem)/.98 Arial, sans-serif; letter-spacing: -.06em; }
+    a { display: inline-block; margin-top: 12px; padding: 12px 16px; background: #fff; color: #111; text-decoration: none; font-weight: 600; }
+    a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p>Akademia Ruchu · 404</p>
+    <h1>Nie ma tej strony.</h1>
+    <p>Wróć na stronę główną, żeby zobaczyć ofertę i kontakt.</p>
+    <a id="home-link" href="/akademia-ruchu/" data-hover-cursor>Wróć na stronę główną <span aria-hidden="true">↗</span></a>
+  </main>
+  <script>
+    const projectSite = location.hostname.endsWith(".github.io") && location.pathname.split("/")[1] === "akademia-ruchu";
+    const base = new URL(location.protocol === "file:" ? "." : projectSite ? "/akademia-ruchu/" : "/", location.href);
+    document.getElementById("home-link").href = location.protocol === "file:" ? new URL("index.html", base).href : base.href;
+
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = new URL("style.css?v=30", base).href;
+    document.head.prepend(stylesheet);
+
+    for (const path of ["vendor/gsap/gsap.min.js", "motion.js?v=13"]) {
+      const script = document.createElement("script");
+      script.src = new URL(path, base).href;
+      script.async = false;
+      document.head.append(script);
+    }
+  </script>
+</body>
+</html>
