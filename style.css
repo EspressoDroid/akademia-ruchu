@@ -886,10 +886,55 @@ html:has(.booking-dialog[open]) { overflow: hidden; }
   .mobile-menu nav a { display: block; padding: 12px 4px; border-bottom: 1px solid #343434; }
   .mobile-menu nav a:last-child { border: 0; }
   .mobile-menu nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
-  .hero-media { width: 100%; }
-  .hero h1 { font-size: clamp(2.45rem, 9.2vw, 4rem); }
-  .hero-inner { padding-block: 29px 26px; }
-  .hero-selectors { padding-top: 10px; }
+  .hero {
+    --scene-gap: 10px;
+    --scene-width: clamp(72px, 22vw, 102px);
+    --film-width: min(
+      306px,
+      calc(100vw - 2 * var(--gutter) - var(--scene-width) - var(--scene-gap)),
+      calc(max(240px, 100svh - var(--header-size) - 178px) * 9 / 16)
+    );
+    grid-template-columns: minmax(0, 1fr) var(--film-width) var(--scene-width) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: var(--scene-gap);
+    padding-bottom: 18px;
+  }
+  .hero-inner {
+    grid-column: 2 / 4;
+    width: 100%;
+    padding-block: 18px 15px;
+  }
+  .hero h1 {
+    margin-block: 0 12px;
+    font-size: clamp(1.6rem, 7.2vw, 2.1rem);
+    line-height: 1;
+  }
+  .hero-copy .button {
+    min-height: 44px;
+    padding: 9px 14px;
+    gap: 14px;
+    font-size: .84rem;
+  }
+  .hero-media {
+    grid-column: 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+  .hero-panel { border-radius: 16px; }
+  .hero-panel video { object-fit: contain; }
+  .hero-caption { inset: auto auto 10px 10px; font-size: .66rem; }
+  .hero-selectors {
+    grid-column: 3;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    width: 100%;
+    padding: 0;
+    gap: 8px;
+  }
+  .hero-selectors button { border-radius: 12px; }
+  .hero-selectors img { height: auto; aspect-ratio: 4 / 3; border-radius: 8px; }
   .offer-layout, .split-layout, .section-heading, .contact-layout, .page-intro-inner,
   .page-intro--landscape .page-intro-inner, .footer-inner { grid-template-columns: minmax(0, 1fr); }
   .offer-section::before {
