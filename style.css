@@ -578,7 +578,18 @@ body:has(dialog[open]) > .hover-cursor { opacity: 0; }
   object-fit: cover;
   object-position: 50% 39%;
 }
-.contact-reveal:not(.contact-reveal--filtered) .contact-reveal-media::after {
+#kontakt .contact-reveal-media {
+  clip-path: none;
+  overflow: hidden;
+}
+.contact-reveal-photo {
+  position: absolute;
+  inset: -2px 0;
+  isolation: isolate;
+  /* Composite the photo and its shading together before clipping the reveal. */
+  transform: translateZ(0);
+}
+.contact-reveal-photo::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -602,6 +613,9 @@ body:has(dialog[open]) > .hover-cursor { opacity: 0; }
     height: 100svh;
     object-position: 50% 0%;
   }
+  #kontakt .contact-reveal-media { clip-path: inset(0); overflow: visible; }
+  .contact-reveal-photo { position: fixed; inset: 0; }
+  .contact-reveal-photo img { position: absolute; height: 100%; }
   .booking-section .contact-reveal-media img { object-position: 50% 100%; }
 }
 
@@ -669,6 +683,7 @@ html:has(.booking-dialog[open]) { overflow: hidden; }
 }
 
 .site-footer { background: var(--black); color: var(--paper); border-top: 1px solid #333; }
+main:has(> #kontakt.contact-reveal:last-child) + .site-footer { border-top-color: var(--black); }
 .footer-inner {
   min-height: 126px;
   display: grid;
