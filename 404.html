@@ -10,7 +10,7 @@
     main { width: min(100%, 740px); margin: auto; }
     p { color: #d1d1d1; }
     h1 { margin: .25em 0; font: 700 clamp(2.8rem, 8vw, 6rem)/.98 Arial, sans-serif; letter-spacing: -.06em; }
-    a { display: inline-block; margin-top: 12px; padding: 12px 16px; background: #fff; color: #111; text-decoration: none; font-weight: 600; }
+    a { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 16px; background: #fff; color: #111; text-decoration: none; font-weight: 600; }
     a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
   </style>
 </head>
@@ -19,7 +19,7 @@
     <p>Akademia Ruchu · 404</p>
     <h1>Nie ma tej strony.</h1>
     <p>Wróć na stronę główną, żeby zobaczyć ofertę i kontakt.</p>
-    <a id="home-link" href="/akademia-ruchu/" data-hover-cursor>Wróć na stronę główną <span aria-hidden="true">↗</span></a>
+    <a id="home-link" href="/akademia-ruchu/" data-hover-cursor>Wróć na stronę główną <span class="click-pointer" aria-hidden="true"></span></a>
   </main>
   <script>
     const projectSite = location.hostname.endsWith(".github.io") && location.pathname.split("/")[1] === "akademia-ruchu";
@@ -28,7 +28,7 @@
 
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
-    stylesheet.href = new URL("style.css?v=30", base).href;
+    stylesheet.href = new URL("style.css?v=34", base).href;
     document.head.prepend(stylesheet);
 
     for (const path of ["vendor/gsap/gsap.min.js", "motion.js?v=13"]) {

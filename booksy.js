@@ -10,7 +10,7 @@
     <div class="booking-dialog-header">
       <div>
         <h2 id="booking-dialog-title">Rezerwacja wizyty</h2>
-        <a class="text-link">Otwórz w Booksy <span aria-hidden="true">↗</span></a>
+        <a class="text-link">Otwórz w Booksy <span class="click-pointer" aria-hidden="true"></span></a>
       </div>
       <form method="dialog">
         <button class="booking-close" type="submit" aria-label="Zamknij rezerwację" autofocus>×</button>

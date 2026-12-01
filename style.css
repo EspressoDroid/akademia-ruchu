@@ -129,7 +129,18 @@ summary { list-style: none; }
 .button--white:hover { background: #dadad8; border-color: #dadad8; }
 .button--black { background: var(--black); color: var(--paper); }
 .button--black:hover { background: #383837; border-color: #383837; }
-.button > [aria-hidden], .text-link > [aria-hidden] { font-size: 1.15em; }
+
+/* Mouse Pointer Click by Lucide Icons and Contributors, copyright (c) 2026.
+   ISC license: see vendor/lucide/LICENSE. */
+.click-pointer {
+  display: inline-block;
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4.1 12 6M5.1 8l-2.9-.8M6 12l-1.9 2M7.2 2.2 8 5.1'/%3E%3Cpath d='M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z'/%3E%3C/svg%3E") center / contain no-repeat;
+  forced-color-adjust: none;
+}
 
 .text-link {
   display: inline-flex;
@@ -366,7 +377,7 @@ body:has(dialog[open]) > .hover-cursor { opacity: 0; }
   color: var(--muted);
   font-size: .89rem;
 }
-.row-arrow {
+.row-pointer {
   display: grid;
   place-items: center;
   width: 38px;
@@ -376,7 +387,7 @@ body:has(dialog[open]) > .hover-cursor { opacity: 0; }
   font-size: 1.05rem;
   transition: color 240ms var(--motion-ease), background-color 240ms var(--motion-ease), border-color 240ms var(--motion-ease);
 }
-:is(.service-list, .room) a:hover .row-arrow {
+:is(.service-list, .room) a:is(:hover, :focus-visible) .row-pointer {
   background: var(--black);
   color: var(--paper);
   border-color: var(--black);
@@ -477,7 +488,7 @@ body:has(dialog[open]) > .hover-cursor { opacity: 0; }
   gap: 12px;
   margin-top: 13px;
 }
-.room-caption .row-arrow { flex: none; }
+.room-caption .row-pointer { flex: none; }
 
 .process-list {
   list-style: none;
@@ -527,6 +538,7 @@ body:has(dialog[open]) > .hover-cursor { opacity: 0; }
   font: 700 clamp(1.25rem, 2.4vw, 2rem)/1.05 var(--display);
   letter-spacing: -.025em;
 }
+.youth-figure .click-pointer { align-self: center; font-size: .75em; }
 .youth-figure--older img { object-position: 50% 48%; }
 
 .team-group { width: 100%; height: auto; aspect-ratio: 1.75; object-fit: cover; object-position: 50% 43%; }
@@ -987,7 +999,7 @@ main:has(> #kontakt.contact-reveal:last-child) + .site-footer { border-top-color
   .room-grid { gap: 23px; }
   .room-image { aspect-ratio: 1.06; }
   .room-caption { margin-top: 10px; }
-  .room-caption .row-arrow { width: 31px; height: 31px; }
+  .room-caption .row-pointer { width: 31px; height: 31px; }
   .room-caption h3 { font-size: clamp(1.1rem, 3.7vw, 1.54rem); }
   .room p { font-size: .9rem; }
   .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 19px; }
@@ -1015,19 +1027,9 @@ main:has(> #kontakt.contact-reveal:last-child) + .site-footer { border-top-color
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :is(.header-contact, .button, .hero-selectors button):hover { translate: 0 -2px; }
 
-  :is(.header-contact, .button, .text-link) > [aria-hidden] {
-    transition: transform 250ms var(--motion-ease);
-  }
-
-  .service-list .row-arrow {
-    transition: color 240ms var(--motion-ease), background-color 240ms var(--motion-ease),
-      border-color 240ms var(--motion-ease), transform 250ms var(--motion-ease);
-  }
-
-  :is(.header-contact, .button, .text-link):is(:hover, :focus-visible) > [aria-hidden],
-  .service-list a:is(:hover, :focus-visible) .row-arrow {
-    transform: translate(3px, -2px);
-  }
+  .click-pointer { transition: transform 170ms var(--motion-ease); }
+  a:is(:hover, :focus-visible) .click-pointer { transform: translate(2px, -2px); }
+  a:active .click-pointer { transform: scale(.85); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
