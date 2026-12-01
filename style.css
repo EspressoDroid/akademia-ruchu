@@ -392,6 +392,18 @@ body:has(dialog[open]) > .hover-cursor { opacity: 0; }
   color: var(--paper);
   border-color: var(--black);
 }
+.offer-section .row-pointer {
+  width: 32px;
+  height: 32px;
+  border-color: var(--line);
+  color: #70706d;
+  font-size: .8rem;
+}
+.offer-section .service-list a:is(:hover, :focus-visible) .row-pointer {
+  background: var(--ash);
+  color: var(--ink);
+  border-color: var(--line);
+}
 
 .split-layout {
   display: grid;
